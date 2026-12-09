@@ -1,1119 +1,663 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
+<!-- saved from url=(0045)file:///C:/Users/aitke/Downloads/index_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050508">
-  <meta name="color-scheme" content="dark">
-  <title>Screen Tariff — Sanction Your Distractions</title>
-  <meta name="description" content="Screen Tariff is a free app blocker that puts an ad break between you and your most distracting apps. Every feature is free: no subscription, no paywalls, no signup.">
-  <script>
-    // Play the intro only on the first visit in this browser session.
-    // Coming from another page's corner logo (/?intro) always plays it, starting at the top.
-    if (/[?&]intro(=|&|$)/.test(location.search)) {
-      document.documentElement.classList.add('play-intro');
-      try { sessionStorage.setItem('st-intro-seen', '1'); sessionStorage.removeItem('st-scroll'); } catch (e) {}
-      history.replaceState(null, '', location.pathname + location.hash);
-    } else {
-      try { if (!sessionStorage.getItem('st-intro-seen')) { document.documentElement.classList.add('play-intro'); sessionStorage.setItem('st-intro-seen', '1'); } }
-      catch (e) { document.documentElement.classList.add('play-intro'); }
-    }
-  </script>
-  <link rel="icon" type="image/png" href="Screen%20Tariff%20Block%20Icon%202.png">
-  <link rel="apple-touch-icon" href="Screen%20Tariff%20Block%20Icon%202.png">
+  <title>Big Crumbs — Homepage</title>
+  <link rel="icon" type="image/png" href="Stick Icon.png" sizes="32x32">
+<meta property="og:image" content="https://thebigcrumbs.com/Stick Icon.png">
+<meta property="og:title" content="Big Crumbs">
+<meta property="og:description" content="A company committed to creativity and value.">
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     :root {
-      --bg: #050508;
-      --card: #141416;
-      --card-2: #1c1c1e;
-      --border: #26262a;
-      --text: #ffffff;
-      --text-2: #a1a1a6;
-      --text-3: #6e6e73;
-      --blue: #3aa0ff;
-      --blue-deep: #1730c9;
-      --red: #ff3b3b;
-      --red-deep: #8e1010;
-      --accent: #0072bb;
-      --radius: 22px;
+      --black: #0a0a0a;
+      --white: #f5f5f3;
+      --mid: #6b6b6b;
+      --accent-r: #E8212F;
+      --accent-b: #0072BB;
+      --accent-y: #F5C518;
+      --accent-g: #2CA84E;
+      --border: rgba(255,255,255,0.09);
     }
-    * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
-    html, body { margin: 0; background: #050508; }
-    body { position: relative; }
+
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px;
       line-height: 1.6;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; }
 
-    /* Animated ribbon wallpaper: one fixed canvas behind everything. */
-    #wall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
+    .container {
+      max-width: 780px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
-    /* ── Header ── */
-    header {
+    nav {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 20px 0;
     }
-    header .brand img { height: 34px; width: auto; }
-    nav a {
-      color: var(--text-2);
-      text-decoration: none;
-      font-size: 15px;
-      margin-left: 24px;
-    }
-    nav a:hover { color: var(--text); }
-
-    /* ── Shared section styles ── */
-    section { padding: 72px 0; }
-    .eyebrow {
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      text-align: center;
-      margin: 0 0 10px;
-    }
-    h2 {
-      font-size: clamp(30px, 4.6vw, 44px);
+    .wordmark {
+      font-size: 20px;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin: 0 0 14px;
-      text-align: center;
+      line-height: 1;
     }
-    .section-sub {
-      text-align: center;
-      color: var(--text-2);
-      font-size: 17px;
-      max-width: 600px;
-      margin: 0 auto 44px;
+    .wordmark img {
+      height: 28px;
+      width: auto;
+      display: block;
     }
-
-    /* ── Hero ── */
-    .hero {
-      text-align: center;
-      padding: 48px 0 64px;
-    }
-    .hero-logo {
-      /* never wider than the description below it (640px max, or the screen minus its side padding) */
-      width: min(590px, calc(100vw - 48px), 74vh);
-      margin: 0 auto;
-    }
-    /* Intro: the logo flickers on like a neon tube warming up, then holds steady. */
-    /* The intro only runs while <html> has the "play-intro" class (first visit in a session, or a tap on the corner logo). */
-    html.play-intro .hero-logo { animation: neon-on 1.3s linear 0.15s both; }
-    @keyframes neon-on {
-      0%   { opacity: 0.06; filter: brightness(0.4); }
-      5%   { opacity: 0.06; filter: brightness(0.4); }
-      6%   { opacity: 1;    filter: brightness(1.3); }
-      10%  { opacity: 1;    filter: brightness(1.3); }
-      11%  { opacity: 0.06; filter: brightness(0.4); }
-      17%  { opacity: 0.06; filter: brightness(0.4); }
-      18%  { opacity: 1;    filter: brightness(1.3); }
-      21%  { opacity: 1;    filter: brightness(1.3); }
-      22%  { opacity: 0.06; filter: brightness(0.4); }
-      26%  { opacity: 0.06; filter: brightness(0.4); }
-      27%  { opacity: 0.5;  filter: brightness(0.8); }
-      30%  { opacity: 0.5;  filter: brightness(0.8); }
-      31%  { opacity: 0.06; filter: brightness(0.4); }
-      40%  { opacity: 0.06; filter: brightness(0.4); }
-      41%  { opacity: 1;    filter: brightness(1.3); }
-      47%  { opacity: 1;    filter: brightness(1.3); }
-      48%  { opacity: 0.06; filter: brightness(0.4); }
-      52%  { opacity: 0.06; filter: brightness(0.4); }
-      53%  { opacity: 1;    filter: brightness(1.3); }
-      62%  { opacity: 1;    filter: brightness(1.3); }
-      63%  { opacity: 0.5;  filter: brightness(0.8); }
-      66%  { opacity: 0.5;  filter: brightness(0.8); }
-      67%  { opacity: 1;    filter: brightness(1.3); }
-      100% { opacity: 1;    filter: brightness(1); }
-    }
-    /* Intro timeline:
-       0.15s  logo flickers on (1.3s)
-       1.45s  wave 1: the slogan fades in (0.9s)
-       1.76s  a light sweep glints across the slogan, left to right (0.6s). It starts as the
-              slogan reaches 50% opacity (the ease-out fade hits 0.5 at ~34% of its 0.9s).
-       3.11s  wave 2 (0.75s after the sweep ends): header, description and store badges fade in (0.9s) */
-    .hero-slogan { position: relative; }
-    html.play-intro .hero-slogan { animation: slogan-in 0.9s ease-out 1.45s both; }
-    /* Light sweep: a glowing copy of the slogan is revealed through a narrow, slanted window
-       that slides across from left to right, so a streak of light glints along the lettering. */
-    .hero-slogan::after {
-      content: "";
-      position: absolute; inset: 0;
-      pointer-events: none;
-      background: url("Screen%20Tariff%20Slogan%20T2.webp") top center / 100% auto no-repeat;
-      filter: brightness(1.8) drop-shadow(0 0 10px rgba(255,255,255,0.95));
-      -webkit-mask-image: linear-gradient(105deg, transparent 44%, #000 50%, transparent 56%);
-              mask-image: linear-gradient(105deg, transparent 44%, #000 50%, transparent 56%);
-      -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
-      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-      -webkit-mask-position: 82% 0; mask-position: 82% 0;
-      mix-blend-mode: screen;          /* light only adds; it never darkens what's behind */
-      opacity: 0;
-    }
-    @keyframes slogan-sweep {
-      0%   { -webkit-mask-position: 82% 0; mask-position: 82% 0; opacity: 0; }
-      8%   { opacity: 1; }
-      92%  { opacity: 1; }
-      100% { -webkit-mask-position: 18% 0; mask-position: 18% 0; opacity: 0; }
-    }
-    html.play-intro .hero-slogan::after { animation: slogan-sweep 0.6s cubic-bezier(.45,.05,.55,.95) 1.76s both; }
-    html.play-intro header, html.play-intro .intro, html.play-intro .stores { animation: slogan-in 0.9s ease-out 3.11s both; }
-    @keyframes slogan-in { from { opacity: 0; } to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { html.play-intro .hero-logo, html.play-intro header, html.play-intro .hero-slogan, html.play-intro .hero-slogan::after, html.play-intro .intro, html.play-intro .stores { animation: none; } }
-    /* The slogan image has empty space below the lettering; show only the lettering. */
-    .hero-slogan {
-      width: min(465px, 82vw, 58vh);
-      aspect-ratio: 1894 / 560;
-      margin: -18px auto 0;
-      overflow: hidden;
-    }
-    .hero-slogan img { width: 100%; }
-    .intro {
-      font-size: clamp(17px, 2.3vw, 20px);
-      color: var(--text-2);
-      max-width: 640px;
-      margin: 28px auto 34px;
-    }
-    .intro strong { color: var(--text); font-weight: 600; }
-    .stores {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .stores a { display: block; transition: transform 0.15s ease; }
-    .stores a:hover { transform: translateY(-2px); }
-    .stores img { height: 54px; width: auto; }
-
-    /* ── How it works ── */
-    .flow {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 12px;
-    }
-    .flow-step { width: 210px; text-align: center; }
-    .flow-step img { width: 100%; }
-    .flow-step h3 { font-size: 18px; margin: 18px 0 0; font-weight: 700; }
-    .flow-arrow {
-      flex: 0 0 auto;
-      align-self: center;
-      margin-top: -40px;
-      color: var(--blue);
-      filter: drop-shadow(0 0 8px rgba(58,160,255,0.55));
-    }
-    .flow-arrow svg { width: 44px; height: 44px; display: block; }
-
-    /* ── Why Screen Tariff ── */
-    .why {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 44px clamp(22px, 5vw, 52px);
-    }
-    .why h2 { text-align: left; }
-    .why p { color: var(--text-2); font-size: 17px; margin: 0 0 16px; }
-    .why p:last-child { margin-bottom: 0; }
-    .why h3 { font-size: 21px; margin: 30px 0 10px; color: var(--text); }
-    .why-body {
-      position: relative;
-      max-height: 230px;
-      overflow: hidden;
-      transition: max-height 0.5s ease;
-    }
-    .why-body::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 110px;
-      background: linear-gradient(to bottom, rgba(20,20,22,0), var(--card));
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-    .why.open .why-body::after { opacity: 0; }
-    .why-toggle {
-      font: inherit;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--blue);
-      background: rgba(58,160,255,0.12);
-      border: 0;
-      border-radius: 999px;
-      padding: 10px 22px;
-      margin-top: 22px;
-      cursor: pointer;
-    }
-    .why-toggle:hover { background: rgba(58,160,255,0.2); }
-
-    /* ── Platform toggle ── */
-    .toggle {
-      display: flex;
-      width: max-content;
-      margin: 0 auto 40px;
-      padding: 5px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-    }
-    .toggle button {
-      font: inherit;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-2);
-      background: transparent;
-      border: 0;
-      border-radius: 999px;
-      padding: 10px 30px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    .toggle button[aria-selected="true"] {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 18px rgba(0,114,187,0.45);
-    }
-    .toggle button#tab-android[aria-selected="true"] {
-      background: #2e9e57;
-      box-shadow: 0 6px 18px rgba(76,208,125,0.45);
-    }
-    /* Only the selected platform takes up space; the other is removed from the layout.
-       Everything above the panels (including the toggle) stays put when switching. */
-    .platform.inactive { display: none; }
-
-    /* Tutorial video slot (landscape, 16:9) */
-    .video-slot {
-      width: 100%;
-      max-width: 860px;
-      aspect-ratio: 16 / 9;
-      margin: 0 auto 72px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: var(--text-3);
-      overflow: hidden;
-    }
-    .video-slot video { width: 100%; height: 100%; object-fit: cover; }
-    .video-slot .play {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(58,160,255,0.14);
-      color: var(--blue);
-      display: grid;
-      place-items: center;
-      margin: 0 auto 14px;
-    }
-    .video-slot p { margin: 0; font-size: 15px; }
-
-    /* Feature rows: screenshot + text, alternating */
-    .feature {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 56px;
-      align-items: center;
-      max-width: 860px;
-      margin: 0 auto 72px;
-    }
-    .feature.flip { grid-template-columns: 1fr 260px; }
-    .feature.flip .shot { order: 2; }
-    .feature .shot img { width: 260px; }
-    .feature .tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--blue);
-      background: rgba(58,160,255,0.3);
-      border-radius: 999px;
-      padding: 4px 12px;
-      margin-bottom: 12px;
-    }
-    .feature .tag { background: rgba(58,160,255,0.18); box-shadow: inset 0 0 0 1.5px rgba(58,160,255,0.9), 0 0 10px rgba(58,160,255,0.65), 0 0 24px rgba(58,160,255,0.4); }
-    .feature .tag.green { color: #4cd07d; background: rgba(76,208,125,0.3); box-shadow: inset 0 0 0 1.5px rgba(76,208,125,0.9), 0 0 10px rgba(76,208,125,0.65), 0 0 24px rgba(76,208,125,0.4); }
-    .feature .tag.gold { color: #f5c542; background: rgba(245,197,66,0.3); box-shadow: inset 0 0 0 1.5px rgba(245,197,66,0.9), 0 0 10px rgba(245,197,66,0.65), 0 0 24px rgba(245,197,66,0.4); }
-    .feature .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .feature .tags .tag { margin-bottom: 0; }
-    .feature .tag { text-shadow: none !important; }   /* glow on the ring only, not the text */
-    .feature h3 {
-      font-size: clamp(24px, 3.4vw, 32px);
-      letter-spacing: -0.015em;
-      line-height: 1.15;
-      margin: 0 0 12px;
-    }
-    .feature p { color: var(--text-2); font-size: 17px; margin: 0 0 12px; }
-    .feature ul { color: var(--text-2); font-size: 16px; margin: 0; padding-left: 20px; }
-    .feature li { margin-bottom: 6px; }
-
-
-    /* ── Final thoughts ── */
-    .final {
-      text-align: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 56px 24px;
-    }
-    .final .section-sub { margin-bottom: 0; }
-    /* The byline follows the philosophy panel directly (no empty gap where the old panel sat). */
-    section.final-wrap { padding-bottom: 0; }
-    .byline { padding-top: 56px !important; }
-    .nos {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 26px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .nos li {
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(255,59,59,0.12);
-      color: #ff8a8a;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    /* ── An app by ── */
-    .byline { text-align: center; padding: 64px 0 24px; }
-    .byline p {
-      margin: 0 0 16px;
+    .nav-link {
       font-size: 13px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-3);
+      color: var(--mid);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
     }
-    .byline img { width: 340px; max-width: 80vw; margin: 0 auto; }
+    .nav-link:hover { color: var(--white); }
 
-    /* ── Footer ── */
-    footer {
-      border-top: 1px solid var(--card-2);
-      margin-top: 32px;
-      padding: 30px 0 48px;
+    .hero {
+      padding: 100px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--mid);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(245,245,243,0.55);
+      max-width: 460px;
+      line-height: 1.7;
+    }
+    .hero-inner {
       display: flex;
-      flex-wrap: wrap;
-      gap: 16px 28px;
       align-items: center;
       justify-content: space-between;
-      color: var(--text-3);
-      font-size: 14px;
+      gap: 48px;
     }
-    footer nav a { margin-left: 0; margin-right: 22px; color: var(--text-2); }
-    footer nav a:last-child { margin-right: 0; }
+    .hero-text {
+      flex: 1;
+      max-width: 460px;
+    }
+    .hero-image {
+      flex-shrink: 0;
+      width: 280px;
+    }
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .hero-inner {
+        flex-direction: column;
+      }
+      .hero-image {
+        width: 100%;
+      }
+    }
 
-    /* ── Responsive ── */
-    /* Text that sits directly on the animated background (not inside a panel):
-       brighter, with a soft shadow, so it stays readable over the ribbons. */
-    :root { --on-bg: #ececf1; --on-bg-2: #cfcfd6; }
-    nav a { color: var(--on-bg-2); }
-    .intro, .section-sub, .feature p, .feature ul { color: var(--on-bg); }
-    .eyebrow, .byline p { color: var(--on-bg-2); }
-    footer { color: var(--on-bg-2); }
-    footer nav a { color: var(--on-bg); }
-    .intro, .section-sub, .eyebrow, .feature p, .feature ul, .flow-step h3,
-    nav a, footer, .byline p, h2, .feature h3 { text-shadow: 0 1px 14px rgba(0,0,0,0.65); }
-    /* Inside panels the background is solid, so keep the original quieter greys. */
-    .why .eyebrow, .final .eyebrow { color: var(--text-3); text-shadow: none; }
-    .final .section-sub { color: var(--text-2); text-shadow: none; }
-    .why h2, .final h2 { text-shadow: none; }
+    .about {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--mid);
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+    .about p {
+      font-size: 15px;
+      color: rgba(245,245,243,0.55);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+    .about p + p { margin-top: 16px; }
 
-    /* Shorter laptop screens: tighten the hero spacing so the store badges stay on the first screen. */
-    @media (min-width: 761px) and (max-height: 860px) {
-      .hero { padding-top: 24px; }
-      .intro { margin: 22px auto 26px; }
+    footer {
+      padding: 40px 0;
     }
-    @media (max-width: 760px) {
-      section { padding: 56px 0; }
-      .flow { flex-direction: column; align-items: center; gap: 4px; }
-      .flow-step { width: 200px; }
-      .flow-arrow { margin: 6px 0; transform: rotate(90deg); }
-      .feature, .feature.flip { grid-template-columns: 1fr; gap: 26px; text-align: center; margin-bottom: 64px; }
-      .feature.flip .shot { order: 0; }
-      .feature .shot img { width: 230px; margin: 0 auto; }
-      .feature ul { text-align: left; display: inline-block; }
-      .feature .tags { justify-content: center; }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    @media (max-width: 560px) {
-      /* Portrait phones: no corner logo; all four links fit, centered. */
-      header .brand { display: none; }
-      header { justify-content: center; }
-      header nav { display: flex; justify-content: center; gap: 18px; }
-      header nav a { margin-left: 0; font-size: 14px; white-space: nowrap; }
-      .stores img { height: 48px; }
-      .why h2 { text-align: center; }
-      footer { flex-direction: column; align-items: flex-start; }
+    .footer-left {
+      font-size: 13px;
+      color: var(--mid);
     }
-    @media (max-width: 370px) {
-      header nav { gap: 12px; }
-      header nav a { font-size: 13px; }
+    .footer-right {
+      display: flex;
+      gap: 24px;
     }
-    /* ── Glossy black glass panels (same as the Advertise page) ── */
-    .point, .glass {
-      position: relative;
+    .footer-right a {
+      font-size: 13px;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-right a:hover { color: var(--white); }
+
+    .color-rule {
+      display: flex;
+      height: 2px;
+      margin-bottom: 48px;
+    }
+    .color-rule span { flex: 1; }
+    .color-rule span:nth-child(1) { background: var(--accent-r); }
+    .color-rule span:nth-child(2) { background: var(--accent-b); }
+    .color-rule span:nth-child(3) { background: var(--accent-y); }
+    .color-rule span:nth-child(4) { background: var(--accent-g); }
+
+    @media (max-width: 520px) {
+      .hero { padding: 64px 0 56px; }
+      footer .container { flex-direction: column; align-items: flex-start; }
+    }
+
+    .projects {
+      padding: 1px 0 57px;
+      border-bottom: 1px solid var(--border);
+    }
+    .carousel-wrapper {
+      display: grid;
+      grid-template-columns: 36px 1fr 36px;
+      align-items: center;
+      gap: 16px;
+    }
+    .carousel-wrapper-inner {
+      overflow-x: hidden;
+      overflow-y: visible;
+      width: 100%;
+      padding-top: 60px;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s ease;
+      width: 100%;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      width: 100%;
+      flex-shrink: 0;
+      box-sizing: border-box;
       overflow: hidden;
-      padding: 34px 28px 32px;
-      border: 1px solid rgba(255,255,255,0.16) !important;
-      border-radius: 24px;
-      background: linear-gradient(165deg, rgba(28,28,34,0.82) 0%, rgba(10,10,14,0.86) 50%, rgba(4,4,6,0.92) 100%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(255,255,255,0.04), 0 18px 40px rgba(0,0,0,0.45);
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    .point::before, .glass::before {
-      content: "";
-      position: absolute; left: 0; right: 0; top: 0; height: var(--gloss-h, 75%); opacity: var(--gloss-o, 1);   /* pushed up and evaporated as the panel is scrolled up the screen */
-      /* glossy black: a bright reflection on the upper half that ends in a soft edge, like lacquer */
-      background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.11) 40%, rgba(255,255,255,0.04) 75%, rgba(255,255,255,0) 100%);
-      border-radius: inherit;
+    .slide-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+    .carousel-slide h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .carousel-slide p {
+      font-size: 14px;
+      color: rgba(245,245,243,0.55);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+    .slide-link {
+      font-size: 13px;
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 2px;
+      align-self: flex-start;
+      transition: border-color 0.2s;
+    }
+    .slide-link:hover { border-color: var(--white); }
+    .slide-badge {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--mid);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 4px 12px;
+      align-self: flex-start;
+    }
+    .st-icon-glow {
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 120%;
+      height: 120%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,200,90,0.52) 0%, rgba(255,200,90,0) 70%);
+      filter: blur(18px);
       pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transform: translate(0%, 0%);
+      transition: opacity 1s ease-in-out;
     }
-    .point > *, .glass > * { position: relative; z-index: 1; }
-    .point::after, .glass::after {
-      content: "";
-      position: absolute; inset: 0;
-      border-radius: inherit;
-      padding: 1.5px;                       /* thickness of the lit edge */
-      background: linear-gradient(180deg,
-        rgba(255,255,255,0) 38%,
-        rgba(255,255,255,0.55) 46%,
-        rgba(255,255,255,0.95) 50%,
-        rgba(255,255,255,0.55) 54%,
-        rgba(255,255,255,0) 62%) no-repeat;
-      background-size: 100% 300%;
-      background-position: 0 var(--sheen-pos, 80%);
-      /* show the gradient only in the 1.5px ring around the edge */
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-              mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-      pointer-events: none;
+    .st-icon-glow.visible {
+      opacity: 1;
     }
-    .point, .glass { box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(255,255,255,0.06), 0 20px 44px rgba(0,0,0,0.6); }
-    /* Story and Philosophy panels: glass instead of solid grey */
-    .why.glass::after { background-size: 100% min(300%, 1440px); }
-    .why.glass.open::after { background-size: 100% var(--edge-size, 1440px); background-position: 0 var(--edge-y, -1440px); }
-    .why.glass, .final.glass { background: linear-gradient(165deg, rgba(28,28,34,0.82) 0%, rgba(10,10,14,0.86) 50%, rgba(4,4,6,0.92) 100%); }
-    /* The collapsed story fades out with a mask (the old fade was painted in the solid panel colour) */
-    .why .why-body::after { display: none; }
-    .why:not(.open) .why-body { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent); }
-    /* Invisible copy of the Advertise page's "Advertise on" line (same size and spacing) */
-    .hero-spacer { visibility: hidden; pointer-events: none; font-size: clamp(44px, 7.6vw, 78px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6px; }
-    @media (orientation: landscape) and (max-height: 600px) { .hero-spacer { font-size: min(9.6vh, 6.6vw); margin-bottom: 2px; } }
-    @media (min-width: 561px) { .hero-spacer { margin-top: -60px; } }   /* mirrors the Advertise page's 60px lift */
-    /* With the opening pushed down, shrink the logo, slogan and gaps on shorter screens so the store badges stay on the first screen */
-    @media (min-width: 761px) and (max-height: 860px) {
-      .hero-slogan { width: min(465px, 82vw, 45vh); }
-      .intro { margin: 16px auto 20px; }
+    .st-icon-glow.circling {
+      animation: stIconGlowDrift 11.25s linear infinite;
     }
-    @media (max-width: 560px) and (max-height: 800px) {
-      .hero { padding-top: 24px; }
-      .intro { margin: 18px auto 22px; }
+    @keyframes stIconGlowDrift {
+      0%    { transform: translate(4%, 0%); }
+      12.5% { transform: translate(3.4%, 3.4%); }
+      25%   { transform: translate(0%, 4%); }
+      37.5% { transform: translate(-3.4%, 3.4%); }
+      50%   { transform: translate(-4%, 0%); }
+      62.5% { transform: translate(-3.4%, -3.4%); }
+      75%   { transform: translate(0%, -4%); }
+      87.5% { transform: translate(3.4%, -3.4%); }
+      100%  { transform: translate(4%, 0%); }
     }
-    /* ── Static dark panels: no grey gloss, just the moving light on the outline ── */
-    .point::before, .glass::before { display: none !important; }
-
-    /* ── Outline light on badges, video slots and phone screens (moves with scrolling, like the panels) ── */
-    .trace { position: relative; }
-    .trace::after {
-      content: "";
-      position: absolute; inset: 0;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: linear-gradient(180deg,
-        rgba(255,255,255,0) 38%,
-        rgba(255,255,255,0.55) 46%,
-        rgba(255,255,255,0.95) 50%,
-        rgba(255,255,255,0.55) 54%,
-        rgba(255,255,255,0) 62%) no-repeat;
-      background-size: 100% 300%;
-      background-position: 0 var(--sheen-pos, 80%);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-              mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.5;   /* half the panels' strength */
+    .carousel-arrow {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--mid);
+      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.2s, border-color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    /* phones: the light follows the device body (inside the side buttons), with its rounded corners */
-    .trace.phone { display: block; width: fit-content; margin: 0 auto; line-height: 0; }
-    .trace.phone::after { inset: 1.45% 2.9%; border-radius: 13.1% / 6.35%; }
-    .trace.phone.pixel::after { inset: 1.46% 3.04%; border-radius: 10.6% / 4.94%; }
-    .trace.phone.derick::after { inset: 1.46% 2.92%; border-radius: 13.6% / 6.6%; }
-    .trace.phone.round::after { inset: 1.43% 2.86%; border-radius: 15.9% / 7.7%; }   /* phone grid and checkmark feed mockups: rounder body */
-    /* store badges: rounded like the badge artwork */
-    .stores a.trace::after { border-radius: 2.7% / 9.2%; }
-    /* Slogan: crop to the lettering and tuck it under the logo */
-    /* The slogan starts at the same height as the Advertise page's subtext. Both pages share the logo's top
-       edge, so the gap below this logo makes up for the size difference between the two logos. */
-    :root {
-      --home-logo-w: min(590px, calc(100vw - 48px), 74vh);   /* this page's logo width */
-      --adv-logo-w: min(680px, 88vw);                          /* the Advertise page's logo width */
-      --adv-gap: 22px;                                         /* gap below the Advertise page's logo */
+    .carousel-arrow:hover { color: var(--white); border-color: rgba(255,255,255,0.3); }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
     }
-    @media (orientation: landscape) { :root { --adv-logo-w: min(680px, 88vw, 74vh); } }
-    @media (orientation: landscape) and (max-height: 600px) { :root { --adv-logo-w: 48vh; --adv-gap: 2.2vh; } }
-    .hero-slogan { aspect-ratio: 900 / 128; margin: calc((var(--adv-logo-w) - var(--home-logo-w)) * 0.4309 + var(--adv-gap)) auto 0; }
-    /* Same logo size as the Advertise page (its top edge and the slogan below stay where they are) */
-    :root { --home-logo-w: var(--adv-logo-w); }
-    .hero-logo { width: var(--adv-logo-w); }
-    /* shorter laptops: tighten the description so the store badges still fit on the first screen */
-    @media (min-width: 761px) and (max-height: 760px) { .intro { font-size: 16px; margin: 10px auto 14px; } }
-    .hero-slogan img { transform: translateY(-35.5%); }                 /* skip the empty band above the lettering */
-    .hero-slogan::after { inset: 0 0 auto 0; height: auto; aspect-ratio: 900 / 394; transform: translateY(-35.5%); }
-    /* Big Crumbs logo links to thebigcrumbs.com */
-    .byline a { display: inline-block; transition: transform 0.18s ease, filter 0.18s ease; }
-    .byline a:hover { transform: translateY(-2px); filter: brightness(1.12); }
-    .byline a:focus-visible { outline: 2px solid #9fd0ff; outline-offset: 4px; border-radius: 8px; }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mid);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dot.active { background: var(--white); }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+      max-width: 100%;
+    }
+    .video-thumb {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .video-thumb img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: opacity 0.2s;
+      display: block;
+    }
+    .video-thumb:hover img { opacity: 0.8; }
+    .video-thumb span {
+      font-size: 11px;
+      color: rgba(245,245,243,0.6);
+      line-height: 1.3;
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <canvas id="wall" aria-hidden="true"></canvas>
 
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/" aria-label="Screen Tariff home">
-        <img src="Screen%20Tariff%20Logo%20T2.webp" alt="Screen Tariff" width="1910" height="823">
-      </a>
-      <nav>
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
-        <a href="/advertise/">Advertise</a>
-        <a class="keep" href="/terms/">Terms</a>
-      </nav>
-    </header>
-
-    <main>
-      <!-- ── Hero ── -->
-      <section class="hero">
-        <div class="hero-spacer" aria-hidden="true">Advertise on</div>
-        <img class="hero-logo" src="Screen%20Tariff%20Logo%20T2.webp" alt="Screen Tariff" width="1910" height="823">
-        <div class="hero-slogan">
-          <img src="Screen%20Tariff%20Slogan%20T2.webp" alt="Sanction Your Distractions" width="1894" height="830">
-        </div>
-        <p class="intro">Screen Tariff is an app blocker that puts an ad break between you and your most distracting apps: just enough friction to make you think twice. Set a rule for every app, track your habits with weekly insights, and unlock on your terms. <strong>Every feature is free, with no subscription, no paywalls, and no signup.</strong></p>
-        <div class="stores">
-          <a class="trace" target="_blank" rel="noopener noreferrer" href="https://apps.apple.com/app/id6797666211" aria-label="Download on the App Store">
-            <img src="app%20store.webp" alt="Download on the App Store" width="3800" height="1127">
-          </a>
-          <a class="trace" target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.bigcrumbs.screentariff" aria-label="Get it on Google Play">
-            <img src="google%20play.webp" alt="Get it on Google Play" width="3800" height="1127">
-          </a>
-        </div>
-      </section>
-
-      <!-- ── How it works ── -->
-      <section id="how">
-        <p class="eyebrow">How it works</p>
-        <h2>Three steps between you and the scroll</h2>
-        <p class="section-sub">Create a rule, called a sanction, for each app you want to manage.</p>
-        <div class="flow">
-          <div class="flow-step">
-            <span class="trace phone round"><img src="screen_tariff_phone_grid.webp" alt="A phone with distracting apps locked by Screen Tariff" loading="lazy"></span>
-            <h3>Block Distracting Apps</h3>
-          </div>
-          <div class="flow-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-          <div class="flow-step">
-            <span class="trace phone"><img src="iPhone14%20Ad%20Window.webp" alt="A phone screen playing an ad" width="1368" height="2730" loading="lazy"></span>
-            <h3>Watch an Ad Break</h3>
-          </div>
-          <div class="flow-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </div>
-          <div class="flow-step">
-            <span class="trace phone round"><img src="checkmark_phone_feed.webp" alt="A phone showing an unlocked social media feed with a checkmark" loading="lazy"></span>
-            <h3>Unlock on Your Terms</h3>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── Why Screen Tariff ── -->
-      <section id="why">
-        <div class="why glass" data-gloss-height="480">
-          <p class="eyebrow" style="text-align:left">The story</p>
-          <h2>Why Screen Tariff?</h2>
-          <div class="why-body" id="why-body">
-            <p>Screen Tariff was conceptualized, designed, and built with the goal of rethinking how users interact with app-blocking tools. By introducing an ad break before allowing access to a distracting app, Screen Tariff adds an entirely new layer of friction to the user experience. Take it from me: I'm a frequent user of Screen Tariff myself.</p>
-            <p>Every time I impulsively open my phone to access an app like YouTube or Instagram, I'm now forced to ask myself: "Do I really want to sit through an ad break just to aimlessly scroll for an extended period of time?" More often than not, the answer is no. I don't even need to open Screen Tariff to reach that conclusion. This additional layer of friction has been a key factor in reducing my screen time on my most distracting apps by as much as 80%.</p>
-            <h3>A Different Philosophy</h3>
-            <p>Most app blockers take on the role of a counselor, encouraging users to stay away from blocked apps through words of encouragement, breathing exercises, haikus, and similar interventions. Screen Tariff takes a different approach. You won't get any pushback from us; we're not here to tell you to touch grass.</p>
-            <p>We simply provide a way for you to decide whether accessing an app is worth the cost of sitting through an ad break. The length of that ad break and the amount of time you allow yourself to spend in the app are entirely up to you.</p>
-            <p>At its core, Screen Tariff is designed to feel like a sandbox: a space where you can experiment with different settings and find the parameters that best suit your needs for each app you choose to sanction.</p>
-            <h3>Brevity Is a Top Priority</h3>
-            <p>Screen Tariff's business model is designed to align more closely with users' interests than those of many competing app blockers, which tend to rely heavily on subscription revenue.</p>
-            <p>Leading app blockers often lock advanced features behind subscription plans, with some costing more than $100 per year. This creates an incentive to convert as many free users as possible into paying subscribers. To accomplish this, a frequent strategy is to bombard users with persistent pop-ups, promotional offers, and reminders about the features they're missing out on. For people who simply want an effective way to reduce their screen time, these interruptions can become a distraction in their own right.</p>
-            <p>Because Screen Tariff's business model benefits on increased utilization, we're incentivized to make the app as transparent, efficient, and fair to users as possible. We also plan to introduce more advanced features as the app grows, making them available to all users at no additional cost.</p>
-            <h3>Personal Use Cases</h3>
-            <p>Screen Tariff was built with the goal of combating the growing addictiveness of social media. I was born in 2003, making me about as Gen Z as one can get, and I've witnessed firsthand how profoundly social media addiction can affect everyday life, particularly with the rise of the endless scroll format.</p>
-            <p>I've spent countless hours consuming content that I couldn't even remember five minutes later. Whenever I finally managed to pull myself away from a scrolling binge, I'd often feel sluggish, dazed, and regretful.</p>
-            <p>Integrating Screen Tariff into my daily routine has effectively eliminated much of the mindless scrolling that used to consume my time. I still allow myself to access this content occasionally, but the limits I set for each session serve as a useful reminder of how much time I'm spending. As a result, I feel much more in control of my attention.</p>
-            <p>Another immediate improvement has been in my morning routine. Before using Screen Tariff, my first instinct upon waking up was to unlock my phone and start scrolling through X. Now, knowing that an ad break stands between me and that first scroll, I can happily say that I never open my phone before leaving my bedroom. As a result, my days begin with considerably more clarity and energy.</p>
-            <p>Everything discussed here only scratches the surface of what Screen Tariff can offer. This app has genuinely changed my life, and I hope you'll find similar value in it.</p>
-            <p>I'm excited to hear your feedback and learn about all the different ways people are using Screen Tariff. Thank you for taking the time to read this, and I sincerely hope you enjoy everything the app has to offer!</p>
-          </div>
-          <button type="button" class="why-toggle" id="why-toggle" aria-expanded="false" aria-controls="why-body">Read the full story</button>
-        </div>
-      </section>
-
-      <!-- ── Features (platform-specific) ── -->
-      <section id="features">
-        <p class="eyebrow">Features</p>
-        <h2>Built around your habits</h2>
-        <p class="section-sub">Choose your platform to see how Screen Tariff works on your device.</p>
-
-        <div class="toggle" role="tablist" aria-label="Platform">
-          <button type="button" role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="true">iOS</button>
-          <button type="button" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false">Android</button>
-        </div>
-
-        <div class="platforms">
-        <!-- iOS -->
-        <div class="platform" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
-          <div class="video-slot trace">
-            <!-- TODO: replace this placeholder with the iOS tutorial video, e.g.
-                 <video src="ios-tutorial.mp4" controls playsinline poster="..."></video>  (16:9 landscape) -->
-            <div>
-              <div class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
-              <p>iOS tutorial video<br>coming soon</p>
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="shot"><span class="trace phone"><img src="iPhone14%20Sanctioned%20Apps%20transparent.webp" alt="Screen Tariff home page on iPhone" width="1368" height="2730" loading="lazy"></span></div>
-            <div>
-              <span class="tag">Home</span>
-              <h3>Every sanctioned app, in one place</h3>
-              <p>Your sanctioned apps live on the home page. Tap one to start its ad break, and see live unlock timers at a glance.</p>
-              <ul>
-                <li>Sort by the apps you open most</li>
-                <li>Drag an Express Pass onto an app to skip its ad break</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="feature flip">
-            <div class="shot"><span class="trace phone"><img src="iPhone14%20Settings%20transparent.webp" alt="Sanction setup on iPhone" width="1368" height="2730" loading="lazy"></span></div>
-            <div>
-              <span class="tag">Sanctions</span>
-              <h3>Rules that fit each app</h3>
-              <p>Every sanction is customizable, and setup takes under 30 seconds.</p>
-              <ul>
-                <li>Unlock for 1 to 60 minutes; the app relocks automatically</li>
-                <li>Choose a 15, 30 or 60 second ad break</li>
-                <li>Get a relock warning at a time you choose</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="shot"><span class="trace phone"><img src="iPhone14%20Insights%20transparent.webp" alt="Insights on iPhone" width="1368" height="2730" loading="lazy"></span></div>
-            <div>
-              <span class="tag">Insights</span>
-              <h3>See your habits change</h3>
-              <p>Weekly summaries show how you really use your sanctioned apps, with a recap every Sunday.</p>
-              <ul>
-                <li>Total sessions and your most accessed apps</li>
-                <li>Time unlocked across your sanctioned apps</li>
-                <li>How often you cancel an ad break instead of unlocking</li>
-                <li>Each week compared with your recent average</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Android -->
-        <div class="platform inactive" id="panel-android" role="tabpanel" aria-labelledby="tab-android" aria-hidden="true" inert>
-          <div class="video-slot trace">
-            <!-- TODO: replace this placeholder with the Android tutorial video, e.g.
-                 <video src="android-tutorial.mp4" controls playsinline poster="..."></video>  (16:9 landscape) -->
-            <div>
-              <div class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
-              <p>Android tutorial video<br>coming soon</p>
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="shot"><span class="trace phone pixel"><img src="Pixel10%20Sanctioned%20Apps%20transparent.webp" alt="Screen Tariff home page on Android" width="1342" height="2798" loading="lazy"></span></div>
-            <div>
-              <span class="tag green">Home</span>
-              <h3>Every sanctioned app, in one place</h3>
-              <p>Your sanctioned apps live on the home page. Tap one to start its ad break, and see live unlock timers at a glance.</p>
-              <ul>
-                <li>Sort by the apps you open most</li>
-                <li>Drag an Express Pass onto an app to skip its ad break</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="feature flip">
-            <div class="shot"><span class="trace phone pixel"><img src="Pixel10%20Timer%20transparent.webp" alt="Sanction setup in Timer mode on Android" width="1342" height="2798" loading="lazy"></span></div>
-            <div>
-              <span class="tag green">Timer mode</span>
-              <h3>On the Clock</h3>
-              <p>Decide up front how long you get, and when time's up, the app locks itself again. No willpower required.</p>
-              <ul>
-                <li>Unlock for 1 to 60 minutes; the app relocks automatically</li>
-                <li>Choose a 15, 30 or 60 second ad break</li>
-                <li>Get a relock warning at a time you choose</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="shot"><span class="trace phone pixel"><img src="Pixel10%20Exit%20Out%20transparent.webp" alt="Sanction setup in Exit-Out mode on Android" width="1342" height="2798" loading="lazy"></span></div>
-            <div>
-              <div class="tags"><span class="tag green">Exit-Out mode</span><span class="tag gold">Android exclusive</span></div>
-              <h3>Unblock à la Carte</h3>
-              <p>No timer to watch. Access stays open while you use the app, and it locks again as soon as you leave it.</p>
-              <ul>
-                <li>Perfect for quick check-ins</li>
-                <li>Currently in early access</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="feature flip">
-            <div class="shot"><span class="trace phone pixel"><img src="Pixel10%20Insights%20transparent.webp" alt="Insights on Android" width="1342" height="2798" loading="lazy"></span></div>
-            <div>
-              <span class="tag green">Insights</span>
-              <h3>See your habits change</h3>
-              <p>Weekly summaries show how you really use your sanctioned apps, with a recap every Sunday.</p>
-              <ul>
-                <li>Total sessions and your most accessed apps</li>
-                <li>Time spent in your sanctioned apps</li>
-                <li>How often you cancel an ad break instead of unlocking</li>
-                <li>Each week compared with your recent average</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        </div>
-
-      </section>
-
-      <!-- ── Final thoughts ── -->
-      <section class="final-wrap">
-        <div class="final glass">
-          <p class="eyebrow">Our philosophy</p>
-          <h2>No noise. No gimmicks.</h2>
-          <p class="section-sub">A clean, focused tool that does exactly what it needs to do, and nothing more. Every feature, now and in the future, is free.</p>
-          <ul class="nos">
-            <li>No signup</li>
-            <li>No subscription</li>
-            <li>No paywalls</li>
-            <li>No streaks</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ── An app by ── -->
-      <div class="byline">
-        <p>An app by</p>
-        <a href="https://thebigcrumbs.com" target="_blank" rel="noopener noreferrer" aria-label="Big Crumbs (opens in a new tab)"><img src="The%20Big%20Crumbs%20Logo.webp" alt="Big Crumbs" width="680" height="463" loading="lazy"></a>
+  <nav>
+    <div class="container">
+      <div class="wordmark">
+        <img src="Big crumbs long logo.png" alt="Big Crumbs" style="height: 35px; width: auto; display: block;">
       </div>
-    </main>
+    </div>
+  </nav>
 
-    <footer>
-      <span>&copy; 2026 Big Crumbs LLC</span>
-      <nav>
-        <a href="/terms/">Terms of Service</a>
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="mailto:support@screentariff.com">Contact</a>
-      </nav>
-    </footer>
-  </div>
+  <main>
+    <section class="projects">
+      <div class="container">
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow left" onclick="slide(-1)">&#8592;</button>
+          <div class="carousel-wrapper-inner">
+            <div class="carousel-track" id="carousel">
+              <div class="carousel-slide" style="align-items: center; text-align: center; margin-top: -30px;">
+                <div class="st-icon-wrap" style="position: relative; display: inline-block;">
+                  <div id="st-icon-glow" class="st-icon-glow"></div>
+                  <img id="st-icon" src="appiconweb4.png" alt="Screen Tariff" style="position: relative; z-index: 1; height: 160px; width: 155px; margin-bottom: 8px; display: block; opacity: 0; transform: translateY(20px); transition: opacity 1s ease-in-out, transform 1s ease-in-out;">
+                </div>
+                <h3 id="st-heading" style="opacity: 0; transform: translateY(20px); transition: opacity 1s ease-in-out, transform 1s ease-in-out;">Screen Tariff: The Flagship Mobile App</h3>
+                <p id="st-body" style="opacity: 0; transform: translateY(20px); transition: opacity 1s ease-in-out, transform 1s ease-in-out;">Sanction your distractions. Screen Tariff places a customizable ad break in front of your most distracting apps, putting you back in control of your attention.</p>
+                <div style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+                </div>
+                <!-- Placeholder for download links — replace href="#" when live -->
+                <div id="st-stores" style="display:flex; gap:27px; align-items:center; margin-top:8px; opacity: 0; transform: translateY(20px); transition: opacity 1s ease-in-out, transform 1s ease-in-out;">
+               <a href="https://apps.apple.com/app/id6797666211" target="_blank" rel="noopener noreferrer">
+                <img src="App%20store%20icon2.png" alt="App Store" height="29">
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.bigcrumbs.screentariff" target="_blank" rel="noopener noreferrer">
+                <img src="Google%20play%20icon2.png" alt="Google Play" height="29">
+              </a>
+                  </a>
+                </div>
+              </div>
+              <div class="carousel-slide" style="margin-top: -60px; text-align: center">
+                <div style="position: relative; display: flex; justify-content: center; margin-top: 30px; margin-bottom: 8px;">
+                  <img id="stickhead" src="Stickheadweb.png" alt="" style="position: absolute; top: -25px; left: 50%; transform: translate(-50%, 0) rotate(0deg); width: 75px; height: auto; z-index: 1;">
+                  <img src="youtube2.png" alt="YouTube" style="position: relative; margin: 10px; height: 125px; width: auto; z-index: 2;">
+                </div>
+                <h3>The Official Big Crumbs YouTube Channel</h3>
+                <p style="margin: 0 auto;">Covering standout stories in the business world, from industry disruptions to comical blunders to the companies redefining our rapidly changing economy.</p>
+                <div class="video-grid">
+                  <a class="video-thumb" href="https://www.youtube.com/watch?v=ZVCln2WgYuk" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/ZVCln2WgYuk/hqdefault.jpg" alt="Netflix House">
+                    <span>Netflix House</span>
+                  </a>
+                  <a class="video-thumb" href="https://www.youtube.com/watch?v=bd37Xe997ow" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/bd37Xe997ow/hqdefault.jpg" alt="SpaceX IPO">
+                    <span>SpaceX IPO</span>
+                  </a>
+                  <a class="video-thumb" href="https://www.youtube.com/watch?v=Ymq_CymMElg" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/Ymq_CymMElg/hqdefault.jpg" alt="Anthropic's Meteoric Rise">
+                    <span>Anthropic's Meteoric Rise</span>
+                  </a>
+                </div>
+                <a href="https://www.youtube.com/@TheBigCrumbs" target="_blank" rel="noopener" class="slide-link">View all videos ↗</a>
+              </div>
+            </div>
+          </div>
+          <button id="st-next-arrow" class="carousel-arrow right" onclick="slide(1)" style="opacity: 0; transition: opacity 1s ease-in-out;">&#8594;</button>
+        </div>
+        <div id="st-dots" class="carousel-dots" style="opacity: 0; transition: opacity 1s ease-in-out;">
+          <span class="dot active" onclick="goTo(0)"></span>
+          <span class="dot" onclick="goTo(1)"></span>
+        </div>
+      </div>
+    </section>
 
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">Welcome to Big Crumbs</p>
+            <h1>A company committed to creativity and value.</h1>
+            <p>Big Crumbs is a creative outlet, edutaining curious minds through contemporary stories in business, finance, and the world around us, as well as a home for tools and projects built with the same curiosity.</p>
+          </div>
+          <div class="hero-image">
+            <img src="Stick Oil Portrait.png" alt="Big Crumbs">
+            <p style="font-size: 14px; color: rgba(245,245,243,0.55); line-height: 1.7; margin-top: 12px; text-align: center; font-style: italic;">Stick — YouTube Host</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<script>
-(() => {
-  const cv = document.getElementById('wall');
-  const ctx = cv.getContext('2d');
-  const silk = document.createElement('canvas'), sc = silk.getContext('2d');   // fine filaments, lightly softened
-  const S_SCALE = 0.4, SPEED = 0.6;                           // SPEED < 1 slows every motion
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The ribbons run on the real clock, not on time since the page loaded, so a refresh (or a
-  // later visit) picks the motion up exactly where it would be instead of restarting it.
-  const EPOCH = Date.UTC(2026, 0, 1), clock = () => (Date.now() - EPOCH) / 1000;
-  let paused = reduce, t = clock(), last = performance.now(), W = 0, H = 0;
+    <section class="about">
+      <div class="container">
+        <p class="section-label">About</p>
+        <div class="color-rule">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p>Big Crumbs originated from a single point of curiosity: “What happens when we choose to pursue our interests as aggressively as possible, while framing every decision through the lens of originality?”</p>
+    <p>What began as a creative outlet and a sort of “developmental lab” has grown into something broader. Alongside the content, Big Crumbs focuses on projects rooted in the same belief: That only the best ideas stem from real passion and an insatiable drive to innovate, iterate, and explore.</p>
+      </div>
+    </section>
+  </main>
 
-  const RED = [178, 16, 32], BLUE = [28, 46, 200];
-  // Each ribbon is a solid band along a looping 2D curve. Its width swells and pinches as it twists, and the side
-  // facing away is drawn darker, so it reads as a satin ribbon turning over. Red and blue pairs share a path family
-  // with opposite phase, so they curl around each other.
-  const ribbons = [
-    { col: BLUE, x0: 0.47, ax: [0.26, 0.10], fx: [1.1, 2.9], ay: [0.10, 0.05], fy: [1.7, 3.6], sp: 0.035, ph: 0.0, hw: 0.045, tw: 3.2, a: 0.9 },
-    { col: RED,  x0: 0.53, ax: [0.24, 0.11], fx: [1.0, 3.3], ay: [0.11, 0.04], fy: [1.9, 3.1], sp: 0.03,  ph: 2.6, hw: 0.05,  tw: 2.7, a: 0.9 },
-  ];
-
-  function size() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    silk.width = Math.max(2, Math.round(W * S_SCALE)); silk.height = Math.max(2, Math.round(H * S_SCALE));
-    draw();
-  }
-
-  // centre of ribbon r at parameter u (screens down the page) and time tt, in 0..1 units of width / height
-  // smooth, non-repeating 2D value noise, so the curves never settle into a regular wave
-  const hash = (i, j) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); };
-  const fade = q => q * q * (3 - 2 * q);
-  function noise(x, y) {
-    const i = Math.floor(x), j = Math.floor(y), fx = fade(x - i), fy = fade(y - j);
-    const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
-    return (a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy) * 2 - 1;
-  }
-  const fbm = (x, y) => noise(x, y) * 0.6 + noise(x * 2.03 + 17.1, y * 1.7 - 3.3) * 0.28 + noise(x * 4.1 - 9.7, y * 2.9 + 5.5) * 0.12;
-
-  function centre(r, u, tt) {
-    // vertical travel whose speed wanders (and can briefly ease to a stop or turn back)
-    const travel = tt * r.sp * 1.6 + 0.35 * Math.sin(tt * 0.05 + r.ph) + 0.2 * Math.sin(tt * 0.031 + r.ph * 2.3);
-    const uu = u + travel;
-    const x = r.x0 + r.ax[0] * 1.9 * fbm(uu * r.fx[0] * 0.9 + r.ph * 10, tt * 0.025 + r.ph)
-                   + r.ax[1] * 0.8 * Math.sin(uu * r.fx[1] * Math.PI * 0.7 + 1.3 * fbm(uu * 0.6, tt * 0.02 + r.ph * 3));
-    const y = u + r.ay[0] * 0.5 * fbm(uu * 1.3 + 40 + r.ph, tt * 0.02);
-    return [x, y];
-  }
-
-  function paint(c, w, h, scroll, mode) {
-    c.globalCompositeOperation = 'source-over';
-    c.fillStyle = '#050508'; c.fillRect(0, 0, w, h);
-    const tt = t * SPEED, steps = 160, off = scroll * 0.6;
-    c.globalCompositeOperation = mode === 'glow' ? 'lighter' : 'source-over';   // solid ribbons pass over each other, no bright folds
-    for (const r of ribbons) {
-      const [R, G, B] = r.col;
-      const pts = [];
-      for (let i = 0; i <= steps; i++) {
-        const v = i / steps * 1.5 - 0.25;                                  // a little beyond the screen top and bottom
-        const [x, y] = centre(r, v + off, tt);
-        pts.push([x * w, (y - off) * h, v + off]);
-      }
-      if (mode === 'glow') {
-        c.lineCap = 'round'; c.lineJoin = 'round';
-        c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
-        c.strokeStyle = `rgba(${R},${G},${B},${0.22 * r.a})`; c.lineWidth = r.hw * w * 5; c.stroke();
-        continue;
-      }
-      // solid line of constant width
-      c.lineCap = 'round'; c.lineJoin = 'round';
-      c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
-      c.strokeStyle = `rgb(${Math.round(5 + (R - 5) * r.a)},${Math.round(5 + (G - 5) * r.a)},${Math.round(8 + (B - 8) * r.a)})`;
-      c.lineWidth = r.hw * w * 1.3; c.stroke();
-    }
-  }
-
-  function draw() {
-    const scroll = 0;                                      // fixed wallpaper: scrolling the page doesn't move the lines
-    // Lines only: the soft outer glow layer is no longer drawn.
-    paint(sc, silk.width, silk.height, scroll, 'ribbon');
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-    const hasF = 'filter' in ctx;
-    if (hasF) ctx.filter = `blur(${Math.max(2, Math.round(cv.width * 0.009))}px)`;
-    ctx.drawImage(silk, 0, 0, cv.width, cv.height);
-    if (hasF) ctx.filter = 'none';
-    const vg = ctx.createRadialGradient(cv.width / 2, cv.height / 2, Math.min(cv.width, cv.height) * 0.25, cv.width / 2, cv.height / 2, Math.max(cv.width, cv.height) * 0.75);
-    vg.addColorStop(0, 'rgba(5,5,8,0)'); vg.addColorStop(1, 'rgba(5,5,8,0.85)');
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, cv.width, cv.height);
-  }
-
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!paused && !document.hidden) { t = clock(); draw(); }
-    requestAnimationFrame(frame);
-  }
-
-
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) last = performance.now(); });
-  addEventListener('resize', size);
-  size();
-  requestAnimationFrame(frame);
-})();
-</script>
+  <footer>
+    <div class="container">
+      <span class="footer-left">© 2026 Big Crumbs LLC. All rights reserved.</span>
+      <div class="footer-right">
+        <a href="https://www.youtube.com/@TheBigCrumbs" target="_blank" rel="noopener">YouTube</a>
+        <a href="mailto:dev@thebigcrumbs.com">Contact</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    // Header links scroll to their section without adding "#section" to the
-    // address. A refresh keeps the visitor where they were on the page.
-    (function () {
-      // Arriving from another page with a section link (e.g. /#features from the Advertise page):
-      // go to that section instead of the remembered scroll position.
-      var hashTarget = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-      // Remember the scroll position ourselves and put it back once the page has laid out,
-      // which is more reliable than the browser's own restore on a page with lazy images.
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      if (hashTarget) {
-        var toTarget = function () { hashTarget.scrollIntoView({ behavior: 'instant', block: 'start' }); };
-        toTarget();
-        window.addEventListener('load', toTarget);
-      }
-      try {
-        var saved = hashTarget ? null : sessionStorage.getItem('st-scroll');
-        if (saved !== null) {
-          var y = +saved;
-          var jump = function () { window.scrollTo({ top: y, behavior: 'instant' }); };  // no smooth glide
-          jump();
-          window.addEventListener('load', jump);
-        }
-      } catch (e) {}
-      window.addEventListener('pagehide', function () {
-        try { sessionStorage.setItem('st-scroll', String(window.scrollY)); } catch (e) {}
-      });
-      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-        var id = link.getAttribute('href').slice(1);
-        if (!id) return;
-        link.addEventListener('click', function (e) {
-          var target = document.getElementById(id);
-          if (!target) return;
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
-    })();
-
-    // Tapping the corner logo replays the intro from the top of the page.
-    (function () {
-      var brand = document.querySelector('header .brand');
-      if (!brand) return;
-      brand.addEventListener('click', function (e) {
-        e.preventDefault();
-        var root = document.documentElement;
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        root.classList.remove('play-intro');
-        void root.offsetWidth;            // restart the animations
-        root.classList.add('play-intro');
-      });
-    })();
-
-    (function () {
-      var tabs = { ios: document.getElementById('tab-ios'), android: document.getElementById('tab-android') };
-      var panels = { ios: document.getElementById('panel-ios'), android: document.getElementById('panel-android') };
-      function select(name) {
-        for (var key in tabs) {
-          var on = key === name;
-          tabs[key].setAttribute('aria-selected', on ? 'true' : 'false');
-          panels[key].classList.toggle('inactive', !on);
-          panels[key].setAttribute('aria-hidden', on ? 'false' : 'true');
-          panels[key].inert = !on;
-        }
-        window.dispatchEvent(new Event('scroll'));   // update the newly shown slot's outline light right away
-      }
-      tabs.ios.addEventListener('click', function () { select('ios'); });
-      tabs.android.addEventListener('click', function () { select('android'); });
-      // Android visitors see Android first; everyone else sees iOS.
-      if (/Android/i.test(navigator.userAgent)) select('android');
-    })();
-
-    (function () {
-      var box = document.querySelector('.why');
-      var body = document.getElementById('why-body');
-      var btn = document.getElementById('why-toggle');
-      var COLLAPSED = 230;
-      // Reopen it straight away (no animation) if it was expanded before a refresh.
-      try {
-        if (sessionStorage.getItem('st-why-open') === '1') {
-          var tr = body.style.transition; body.style.transition = 'none';
-          box.classList.add('open');
-          body.style.maxHeight = body.scrollHeight + 'px';
-          btn.setAttribute('aria-expanded', 'true');
-          btn.textContent = 'Show less';
-          void body.offsetHeight; body.style.transition = tr;
-          window.addEventListener('load', function () { body.style.maxHeight = body.scrollHeight + 'px'; });
-        }
-      } catch (e) {}
-      btn.addEventListener('click', function () {
-        var open = !box.classList.contains('open');
-        try { sessionStorage.setItem('st-why-open', open ? '1' : '0'); } catch (e) {}
-        box.classList.toggle('open', open);
-        body.style.maxHeight = open ? body.scrollHeight + 'px' : COLLAPSED + 'px';
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.textContent = open ? 'Show less' : 'Read the full story';
-        window.dispatchEvent(new Event('scroll'));
-        if (!open) {
-          // As the story shrinks, scroll by the same amount so the button stays put on screen.
-          var anchorTop = btn.getBoundingClientRect().top, until = performance.now() + 700;
-          (function hold() {
-            var drift = btn.getBoundingClientRect().top - anchorTop;
-            if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: 'instant' });
-            if (performance.now() < until) requestAnimationFrame(hold);
-          })();
-        }
-      });
-      window.addEventListener('resize', function () {
-        if (box.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 'px';
-      });
-    })();
-  </script>
-<script>
-  // Moves each glass panel's reflection with its position on screen, so the light
-  // sweeps across the panel as it's scrolled past.
-  (function () {
-    var panels = document.querySelectorAll('.point, .glass, .trace');
-    if (!panels.length) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // keep a still sheen
-    var queued = false;
-    function update() {
-      queued = false;
-      var vh = window.innerHeight || 1;
-      // The iOS and Android tutorial slots sit in the same spot, so both follow the visible one.
-      var shownSlot = Array.prototype.find.call(document.querySelectorAll('.video-slot.trace'), function (v) { return v.offsetParent !== null; });
-      panels.forEach(function (el) {
-        var r = (el.classList.contains('video-slot') && shownSlot ? shownSlot : el).getBoundingClientRect();
-        // Panels that expand (the Story) use their collapsed height, so the gloss covers the same
-        // distance and evaporates at the same scroll point whether the panel is open or closed.
-        var fixed = el.getAttribute('data-gloss-height');
-        var ph = fixed ? Math.min(r.height, +fixed) : r.height;
-        if (fixed) el.style.setProperty('--gloss-px', ph + 'px');
-        if (fixed && el.classList.contains('open')) {
-          // the light sits on the edges at the height of the middle of the screen
-          var y = Math.max(-60, Math.min(r.height + 60, vh / 2 - r.top));
-          // same lit length as when collapsed: the gradient is 3x the collapsed panel's height
-          var size = 3 * Math.min(+fixed, 471);
-          el.style.setProperty('--edge-size', size + 'px');
-          el.style.setProperty('--edge-y', (y - size / 2).toFixed(1) + 'px');
-        }
-        // 0 when the panel's centre is at the bottom of the screen, 1 when it reaches the top
-        var t = 1 - (r.top + ph / 2) / vh;
-        t = Math.max(-0.2, Math.min(1.2, t));
-        el.style.setProperty('--sheen-pos', (80 - t * 60).toFixed(2) + '%');   // the lit stretch travels from the top edge to the bottom edge
-        // The grey gloss gets pushed up by the black as the panel rises: full when the panel's
-        // centre is at the bottom of the screen, gone once it's 66% of the way up the screen.
-        var f = Math.max(0, Math.min(1, 1 - t / 0.66));
-        // Once the black has filled in, it stays: scrolling back up never brings the grey back.
-        el._gloss = Math.min(el._gloss === undefined ? 1 : el._gloss, f);
-        f = el._gloss;
-        el.style.setProperty('--gloss-h', fixed ? (0.75 * ph * f).toFixed(1) + 'px' : (75 * f).toFixed(2) + '%');
-        el.style.setProperty('--gloss-o', Math.min(1, f * 4).toFixed(3));   // the last sliver fades out (evaporates)
-      });
+    let current = 0;
+    const total = 2;
+    function slide(dir) {
+      current = (current + dir + total) % total;
+      goTo(current);
     }
-    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
-    addEventListener('scroll', queue, { passive: true });
-    addEventListener('resize', queue);
-    update();
-  })();
-</script>
-</body>
-</html>
+    function goTo(index) {
+      current = index;
+      document.getElementById('carousel').style.transform = `translateX(-${index * 100}%)`;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+      document.querySelector('.carousel-arrow.left').style.visibility = index === 0 ? 'hidden' : 'visible';
+      document.querySelector('.carousel-arrow.right').style.visibility = index === total - 1 ? 'hidden' : 'visible';
+      sessionStorage.setItem('bcCarouselSlide', index);
+      if (index === 1) {
+        startStickHeadIntro();
+      }
+    }
+
+    function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    const stickHead = document.getElementById('stickhead');
+    const youtubeLogoImg = document.querySelector('.carousel-slide img[alt="YouTube"]');
+    const PEEK_OFFSET_RATIO = 0.35; // fraction of the logo's rendered width — tune this to adjust how far the head travels
+
+    function getPeekOffsetPx() {
+      return youtubeLogoImg.getBoundingClientRect().width * PEEK_OFFSET_RATIO;
+    }
+
+    function getHeadStates() {
+      const offset = getPeekOffsetPx();
+      return {
+        top:    { left: '50%', top: '-25px', rotate: 0 },
+        hidden: { left: '50%', top: '40px',  rotate: 0 },
+        left:   { left: `calc(50% - ${offset}px)`, top: '10px', rotate: -45 },
+        right:  { left: `calc(50% + ${offset}px)`, top: '50px', rotate: 90 }
+      };
+    }
+
+    function moveHead(state, durationSec) {
+      const s = getHeadStates()[state];
+      stickHead.style.transition = `top ${durationSec}s ease, left ${durationSec}s ease, transform ${durationSec}s ease`;
+      stickHead.style.left = s.left;
+      stickHead.style.top = s.top;
+      stickHead.style.transform = `translate(-50%, 0) rotate(${s.rotate}deg)`;
+    }
+
+    async function stickHeadPeekLoop() {
+      while (true) {
+        await sleep(5000);
+        moveHead('left', 1);
+        await sleep(1000 + 1500);
+        moveHead('hidden', 0.5);
+        await sleep(500);
+
+        await sleep(6000);
+        moveHead('right', 1);
+        await sleep(1000 + 1500);
+        moveHead('hidden', 0.5);
+        await sleep(500);
+
+        await sleep(20000);
+        moveHead('top', 1);
+        await sleep(1000 + 1500);
+        moveHead('hidden', 0.5);
+        await sleep(500);
+      }
+    }
+
+    async function startStickHeadIntro() {
+      if (!stickHead) return;
+      if (sessionStorage.getItem('bcStickHeadIntroPlayed')) return;
+      sessionStorage.setItem('bcStickHeadIntroPlayed', '1');
+      await sleep(500);
+      moveHead('hidden', 0.8);
+      stickHeadPeekLoop();
+    }
+
+    async function resumeStickHeadAfterRefresh() {
+      const h = getHeadStates().hidden;
+      stickHead.style.transition = 'none';
+      stickHead.style.left = h.left;
+      stickHead.style.top = h.top;
+      stickHead.style.transform = `translate(-50%, 0) rotate(${h.rotate}deg)`;
+
+      await sleep(10000);
+      moveHead('top', 1);
+      await sleep(1000 + 1500);
+      moveHead('hidden', 0.5);
+      await sleep(500);
+
+      stickHeadPeekLoop();
+    }
+
+    function initStickHead() {
+      if (!stickHead) return;
+      if (sessionStorage.getItem('bcStickHeadIntroPlayed')) {
+        resumeStickHeadAfterRefresh();
+      }
+    }
+
+    function fadeInIconGlow(delay) {
+      setTimeout(() => {
+        const el = document.getElementById('st-icon-glow');
+        if (el) el.classList.add('visible');
+      }, delay);
+    }
+
+    function startIconGlowCircuit(delay) {
+      setTimeout(() => {
+        const el = document.getElementById('st-icon-glow');
+        if (!el) return;
+        // Ease from dormant center position into the loop's starting point, then hand off to the infinite animation
+        el.style.transition = 'transform 1s ease-in-out';
+        el.style.transform = 'translate(4%, 0%)';
+        setTimeout(() => {
+          el.classList.add('circling');
+        }, 1000);
+      }, delay);
+    }
+
+    function playScreenTariffIntro() {
+      const steps = [
+        ['st-icon'],
+        ['st-heading', 'st-body'],
+        ['st-stores']
+      ];
+      const START_DELAY = 400;
+      const STEP_DURATION = 1000;
+      steps.forEach((ids, i) => {
+        setTimeout(() => {
+          ids.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0)';
+            }
+          });
+        }, START_DELAY + i * STEP_DURATION);
+      });
+
+      // Right arrow + dots: fade in (opacity only, no movement) 1s after the store icons finish fading in
+      const storesFinishTime = START_DELAY + steps.length * STEP_DURATION; // when 'st-stores' fade completes
+      const NAV_DELAY_AFTER_STORES = 1000;
+      setTimeout(() => {
+        ['st-next-arrow', 'st-dots'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.style.opacity = '1';
+          }
+        });
+      }, storesFinishTime + NAV_DELAY_AFTER_STORES);
+
+      // Icon glow: fades in alongside the icon itself, staying dormant at center
+      fadeInIconGlow(START_DELAY);
+      // 1s after the store icons finish fading in, ease from center into the continuous drifting loop
+      startIconGlowCircuit(storesFinishTime + 1000);
+    }
+
+    function showScreenTariffInstantly() {
+      ['st-icon', 'st-heading', 'st-body', 'st-stores'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.transition = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+      ['st-next-arrow', 'st-dots'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.transition = 'none';
+          el.style.opacity = '1';
+        }
+      });
+
+      // Icon glow: content is already visible instantly on refresh
+      const glowEl = document.getElementById('st-icon-glow');
+      if (glowEl) {
+        glowEl.style.transition = 'none';
+        glowEl.classList.add('visible');
+      }
+      // Still ease into the drifting loop after a short fixed delay
+      startIconGlowCircuit(500);
+    }
+
+    function initScreenTariffIntro() {
+      if (sessionStorage.getItem('bcScreenTariffIntroPlayed')) {
+        showScreenTariffInstantly();
+      } else {
+        sessionStorage.setItem('bcScreenTariffIntroPlayed', '1');
+        playScreenTariffIntro();
+      }
+    }
+
+    const savedSlide = parseInt(sessionStorage.getItem('bcCarouselSlide'), 10);
+    goTo(isNaN(savedSlide) ? 0 : savedSlide);
+    initStickHead();
+    initScreenTariffIntro();
+  </script>
+</body></html>
